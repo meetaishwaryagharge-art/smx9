@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silversun Machines | SMX India</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        /* =============================================
+           ROOT — copied exactly from index.html
+        ============================================= */
+        :root {
+            --smx-blue:  #006699;
+            --smx-cyan:  #00a0e9;
+            --smx-green: #28a745;
+            --smx-dark:  #0b1d2e;
+            --glass-bg:  rgba(255, 255, 255, 0.95);
+        }
+
+        body { font-family: 'Montserrat', sans-serif; color: #444; overflow-x: hidden; }
+
+        /* =============================================
+           NAVBAR — exact from index.html
+        ============================================= */
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+        }
+        .nav-link { font-weight: 600; color: var(--smx-blue) !important; transition: 0.3s; }
+        .nav-link:hover { color: var(--smx-cyan) !important; transform: translateY(-2px); }
+        .nav-link.active { color: var(--smx-cyan) !important; }
+
+        .btn-search {
+            border: 2px solid #006699;
+            color: #006699;
+            border-radius: 50px;
+            font-weight: bold;
+            padding: 5px 20px;
+            transition: 0.3s;
+        }
+        .btn-search:hover { background: #006699; color: white; }
+        .logo { height: 70px; }
+
+            /* HERO SECTION */
+
+.hero-carousel{
+background:url("smxbanner.png") center/cover no-repeat;
+padding:120px 0;
+position:relative;
+overflow:hidden;
+}
+
+.hero-carousel::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+120deg,
+rgba(0,102,153,0.85),
+rgba(0,160,233,0.75)
+);
+}
+
+.hero-carousel .container{
+position:relative;
+z-index:2;
+}
+
+.hero-title{
+font-size:4rem;
+font-weight:700;
+}
+
+.machine-img{
+filter:drop-shadow(0 30px 50px rgba(0,0,0,0.3));
+animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+}
+ /* =============================================
+           INTRO STRIP — exact from cerliani.html
+        ============================================= */
+        .intro-strip { background: #28a745; border-bottom: 1px solid #eee; padding: 32px 0; }
+        .intro-item { border-right: 1px solid rgba(255,255,255,0.25); }
+        .intro-item:last-child { border-right: none; }
+        .intro-item i  { color: white; font-size: 1.6rem; margin-bottom: 8px; }
+        .intro-item h6 { font-weight: 700; font-size: 0.85rem; color: white; margin-bottom: 2px; }
+        .intro-item p  { font-size: 0.78rem; color: white; margin: 0; }
+
+        /* =============================================
+           ABOUT SILVERSUN
+        ============================================= */
+        .about-section { background: #f8f9fa; padding: 65px 0; }
+        .section-label {
+            font-size: 11px; font-weight: 700; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--smx-cyan);
+            display: block; margin-bottom: 10px;
+        }
+        .accent-bar {
+            width: 50px; height: 4px;
+            background: linear-gradient(90deg, var(--smx-blue), var(--smx-cyan));
+            border-radius: 2px; margin-bottom: 22px;
+        }
+        .img-showcase { border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,102,153,0.13); position: relative; }
+        .img-showcase img { width: 100%; height: 340px; object-fit: cover; display: block; }
+        .img-overlay-badge {
+            position: absolute; bottom: 20px; left: 20px;
+            background: rgba(0,102,153,0.92); color: white;
+            padding: 10px 18px; border-radius: 8px;
+            font-size: 12px; font-weight: 700;
+        }
+
+        /* =============================================
+           FILTER / SORT BAR
+        ============================================= */
+        .filter-bar {
+            background: white;
+            border-bottom: 1px solid #eee;
+            padding: 18px 0;
+            position: sticky;
+            top: 88px;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .filter-btn {
+            border: 1.5px solid #ddd;
+            background: white;
+            color: #555;
+            border-radius: 50px;
+            padding: 6px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--smx-blue);
+            color: white;
+            border-color: var(--smx-blue);
+        }
+        .results-count { font-size: 13px; color: #888; font-weight: 500; }
+
+        /* =============================================
+           PRODUCT GRID
+        ============================================= */
+        .product-section { background: #f8f9fa; padding: 50px 0 70px; }
+
+        .product-card {
+            background: white;
+            border-radius: 14px;
+            border: 1.5px solid #eee;
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 45px rgba(0,102,153,0.13);
+            border-color: var(--smx-cyan);
+        }
+
+        .product-img-wrapper {
+            background: #f9fbfd;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-img-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: 0.5s ease;
+        }
+        .product-card:hover .product-img-wrapper img { transform: scale(1.07); }
+
+        .product-tag {
+            position: absolute;
+            top: 12px; left: 12px;
+            background: var(--smx-cyan);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-body {
+            padding: 18px 20px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid #f0f0f0;
+        }
+        .product-body h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--smx-dark);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+        .product-body p {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            flex: 1;
+        }
+        .btn-enquire {
+            background: transparent;
+            border: 1.5px solid var(--smx-blue);
+            color: var(--smx-blue);
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 7px 18px;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            align-self: flex-start;
+        }
+        .btn-enquire:hover {
+            background: var(--smx-blue);
+            color: white;
+        }
+        /* =============================================
+           WHY SILVERSUN DARK BANNER — exact cerliani.html
+        ============================================= */
+        .why-banner { background: var(--smx-blue); padding: 70px 0; color: white; }
+        .why-icon {
+            width: 65px; height: 65px;
+            background: rgba(0,160,233,0.15);
+            border: 1.5px solid rgba(0,160,233,0.3);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 18px;
+        }
+        .why-icon i { color: white; font-size: 1.5rem; }
+        .why-card { padding: 30px 20px; border-right: 1px solid rgba(255,255,255,0.08); }
+        .why-card:last-child { border-right: none; }
+        .why-card h6 { font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; }
+        .why-card p  { font-size: 0.82rem; opacity: 0.65; line-height: 1.7; margin: 0; }
+
+        /* =============================================
+           BRAND HIGHLIGHT BANNER
+        ============================================= */
+        .brand-banner {
+            background: #006699;
+            padding: 60px 0;
+            color: white;
+        }
+        .brand-banner img {
+            filter: brightness(0) invert(1);
+            opacity: 0.9;
+            max-height: 55px;
+        }
+        .brand-stat { border-right: 1px solid rgba(255,255,255,0.15); }
+        .brand-stat:last-child { border-right: none; }
+        .brand-stat h4 { font-size: 2.2rem; font-weight: 800; color: white; margin-bottom: 4px; }
+        .brand-stat p { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.7; margin: 0; }
+
+        /* =============================================
+           FEATURES STRIP
+        ============================================= */
+        .features-strip {
+            background: var(--smx-green);
+            padding: 45px 0;
+            color: white;
+        }
+        .fstrip-item { border-right: 1px solid rgba(255,255,255,0.2); }
+        .fstrip-item:last-child { border-right: none; }
+        .fstrip-icon {
+            width: 60px; height: 60px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 14px;
+            font-size: 1.4rem;
+        }
+
+        /* =============================================
+           FOOTER — exact from index.html
+        ============================================= */
+        .main-footer {
+            background: #0b1d2e;
+            padding: 80px 0 20px;
+            position: relative;
+            color: white;
+        }
+        .footer-heading {
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--smx-cyan);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: 0.3s;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .footer-links a:hover {
+            color: var(--smx-cyan);
+            transform: translateX(5px);
+        }
+        .footer-contact-info i { color: var(--smx-cyan); }
+        .main-footer .btn-outline-light { border-color: rgba(255,255,255,0.5); }
+        .main-footer .btn-outline-light:hover {
+            background-color: var(--smx-green);
+            border-color: var(--smx-green);
+        }
+    </style>
+</head>
+<body>
+
+<!-- =============================================
+     NAVBAR — exact from index.html
+============================================= -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <img src="smx.jpg" class="logo" alt="SMX India">
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#smxNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="smxNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="aboutus.html">About</a></li>
+               <!-- <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="silversun.html" data-bs-toggle="dropdown">Silversun</a>
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><a class="dropdown-item" href="#">S81 Series</a></li>
+                        <li><a class="dropdown-item" href="#">Lockstitch</a></li>
+                        <li><a class="dropdown-item" href="#">Overlock</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Juki</a>
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><a class="dropdown-item" href="#">Industrial</a></li>
+                    </ul>
+                </li>-->
+                <li class="nav-item"><a class="nav-link active" href="silversun.html">Silversun</a></li>
+                <li class="nav-item"><a class="nav-link" href="cerliani.html">Cerliani</a></li>
+                <li class="nav-item"><a class="nav-link" href="juki.html">Juki</a></li>
+                 <li class="nav-item"><a class="nav-link" href="richpeace.html">Richpeace</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+            <a href="#" class="btn btn-search"><i class="fa-solid fa-magnifying-glass me-2"></i>Search</a>
+        </div>
+    </div>
+</nav>
+<!-- =============================================
+     HERO
+============================================= -->
+<header class="hero-carousel">
+
+<div class="container">
+<div class="row align-items-center">
+
+<div class="col-lg-6" data-aos="fade-right">
+
+<h1 class="hero-title text-white mb-4">
+Silversun Machines
+</h1>
+
+<p class="lead text-white opacity-75 mb-4">
+High-performance industrial sewing machines for every garment application
+</p>
+</div>
+</div>
+</div>
+</header>
+<!-- =============================================
+     PAGE HEADER
+============================================= 
+<header class="page-header">
+    <div class="container" data-aos="fade-up">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Products</a></li>
+                <li class="breadcrumb-item active">Silversun</li>
+            </ol>
+        </nav>
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="brand_silversun.jpg" alt="Silversun"
+                 style="height:40px;filter:brightness(0) invert(1);opacity:0.9;"
+                 onerror="this.style.display='none'">
+            <h1 class="mb-0 fw-800" style="font-size:2.4rem;font-weight:800;">Silversun Machines</h1>
+        </div>
+        <p class="lead opacity-75 mb-0">High-performance industrial sewing machines for every garment application</p>
+    </div>
+</header>-->
+<!-- =============================================
+     INTRO STRIP — green, exact cerliani.html
+============================================= -->
+<div class="intro-strip">
+    <div class="container">
+        <div class="row text-center g-3">
+            <div class="col-6 col-md-3 intro-item" data-aos="fade-up" data-aos-delay="50">
+                <i class="fa-solid fa-industry mb-2 d-block"></i>
+                <h6>Taiwan Precision</h6>
+                <p>Japanese-grade engineering</p>
+            </div>
+            <div class="col-6 col-md-3 intro-item" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-circle-check mb-2 d-block"></i>
+                <h6>ISO Certified</h6>
+                <p>Industry Standard Quality</p>
+            </div>
+            <div class="col-6 col-md-3 intro-item" data-aos="fade-up" data-aos-delay="150">
+                <i class="fa-solid fa-truck-fast mb-2 d-block"></i>
+                <h6>Pan-India Delivery</h6>
+                <p>Fast & safe shipping</p>
+            </div>
+            <div class="col-6 col-md-3 intro-item" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-headset mb-2 d-block"></i>
+                <h6>AMC Support</h6>
+                <p>Certified service team</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =============================================
+     ABOUT SILVERSUN
+============================================= -->
+<section class="about-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="img-showcase">
+                    <img src="https://5.imimg.com/data5/DH/DT/DQ/SELLER-12879506/heavy-duty-single-needle-lock-stitch-machine-with-big-hook-500x500.jpg"
+                         alt="Silversun Machine"
+                         onerror="this.src='https://5.imimg.com/data5/ND/LC/OD/SELLER-12879506/single-needle-high-speed-direct-drive-full-lockstitch-machine.jpg'">
+                    <div class="img-overlay-badge"><i class="fa-solid fa-gear me-2"></i>Production Ready</div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <span class="section-label">About Silversun</span>
+                <div class="accent-bar"></div>
+                <h2 class="fw-bold mb-4" style="font-size:2rem; color:var(--smx-dark);">
+                    Built for Continuous<br>Production Environments
+                </h2>
+                <p style="font-size:0.92rem; color:#666; line-height:1.8;" class="mb-3">
+                    Silversun machines combine Japanese precision engineering with Taiwan manufacturing excellence. Engineered for the demands of modern garment factories, every model is tested to deliver unmatched speed, reliability, and stitch quality across shifts.
+                </p>
+                <p style="font-size:0.92rem; color:#666; line-height:1.8;" class="mb-4">
+                    SMX India is the authorized distributor of Silversun industrial sewing machines in Mumbai and across India, offering the complete range from high-speed lockstitch and overlock to special-purpose flatbed interlock machines.
+                </p>
+                <div class="d-flex gap-4 flex-wrap">
+                    <div>
+                        <h4 class="fw-bold mb-0" style="color:var(--smx-blue);">26+</h4>
+                        <small style="color:#888;">Models Available</small>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0" style="color:var(--smx-blue);">5500</h4>
+                        <small style="color:#888;">Max SPM Speed</small>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0" style="color:var(--smx-blue);">55+</h4>
+                        <small style="color:#888;">Years Trusted</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- =============================================
+     FILTER / SORT BAR
+============================================= -->
+<div class="filter-bar">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span style="font-size:13px;font-weight:700;color:#333;margin-right:6px;">Filter:</span>
+                <button class="filter-btn active" onclick="filterCards('all', this)">All Machines</button>
+                <button class="filter-btn" onclick="filterCards('lockstitch', this)">Lockstitch</button>
+                <button class="filter-btn" onclick="filterCards('overlock', this)">Overlock</button>
+                <button class="filter-btn" onclick="filterCards('special', this)">Special Purpose</button>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="results-count" id="results-count">Showing 8 products</span>
+                <select class="form-select form-select-sm" style="width:170px;font-size:13px;border-radius:50px;">
+                    <option>Default Sorting</option>
+                    <option>Newest First</option>
+                    <option>Name A–Z</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =============================================
+     PRODUCT GRID
+============================================= -->
+<section class="product-section">
+    <div class="container">
+        <div class="row g-4" id="product-grid">
+
+            <!-- Product 1 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="lockstitch" data-aos="fade-up" data-aos-delay="50">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Lockstitch</span>
+                        <img src="https://d91ztqmtx7u1k.cloudfront.net/ClientContent/Images/ExtraLarge/silver-sun-single-needle-direc-20240703132146429.jpg"
+                             alt="SMX-6940D"
+                             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>SMX – 6940D / D3 / D9</h3>
+                        <p>Direct-drive single needle lockstitch with auto thread trimmer. Ideal for light to medium fabrics.</p>
+                        <button class="btn btn-smx-blue open-product"
+        data-bs-toggle="modal"
+        data-bs-target="#productModal"
+
+        data-title="SILVER SUN Single Needle Direct Drive Machine"
+        data-img="https://d91ztqmtx7u1k.cloudfront.net/ClientContent/Images/ExtraLarge/silver-sun-single-needle-direc-20240703132146429.jpg"
+        data-desc="SMX-6940 D/D3/D9 is a high-speed lockstitch sewing machine."
+
+        data-brand="SILVER SUN"
+        data-stitch="Lockstitch"
+        data-length="5mm"
+        data-speed="4000-5000 stitch/min"
+        data-model="SMX-6940D/D3/D9"
+        data-motor="Direct Drive"
+        data-stock="In Stock">
+
+    Enquire Now
+</button>
+                    </div>
+                </div>
+            </div>
+<!--popup-->
+<!-- Product Enquiry Modal -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 overflow-hidden">
+
+      <div class="modal-body p-4">
+
+        <div class="row g-4">
+
+          <!-- LEFT: IMAGE -->
+          <div class="col-lg-6 text-center border-end">
+            <img id="pImage" src="https://d91ztqmtx7u1k.cloudfront.net/ClientContent/Images/ExtraLarge/silver-sun-single-needle-direc-20240703132146429.jpg" class="img-fluid" style="max-height:350px;">
+            <div class="mt-3">
+              
+            </div>
+          </div>
+
+          <!-- RIGHT: DETAILS -->
+          <div class="col-lg-6">
+
+            <h4 id="pTitle" class="fw-bold mb-3"></h4>
+
+           
+
+            <!-- SPEC TABLE -->
+            <table class="table table-sm">
+              <tbody id="pSpecs">
+                <!-- Dynamic content -->
+              </tbody>
+            </table>
+
+            <p id="pDesc" class="small text-muted"></p>
+
+            <!-- ENQUIRY FORM -->
+            <div class="border-top pt-3 mt-3">
+              <h6 class="fw-bold mb-2">Send Enquiry</h6>
+
+              <form>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="tel" class="form-control" placeholder="Mobile Number" required>
+                  </div>
+                  <div class="col-12">
+                    <textarea class="form-control" rows="2" placeholder="Message"></textarea>
+                  </div>
+                  <div class="col-12 text-end">
+                    <button class="btn btn-success px-4">Send Enquiry</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll(".open-product").forEach(btn => {
+  btn.addEventListener("click", function () {
+
+    // Basic Info
+    document.getElementById("pTitle").innerText = this.dataset.title;
+    document.getElementById("pImage").src = this.dataset.img;
+    document.getElementById("pDesc").innerText = this.dataset.desc;
+
+    // Specs Table
+    document.getElementById("pSpecs").innerHTML = `
+      <tr><td>Brand</td><td>${this.dataset.brand}</td></tr>
+      <tr><td>Stitching Method</td><td>${this.dataset.stitch}</td></tr>
+      <tr><td>Max Stitch Length</td><td>${this.dataset.length}</td></tr>
+      <tr><td>Max Sewing Speed</td><td>${this.dataset.speed}</td></tr>
+      <tr><td>Model Number</td><td>${this.dataset.model}</td></tr>
+      <tr><td>Motor</td><td>${this.dataset.motor}</td></tr>
+      <tr><td>Availability</td><td>${this.dataset.stock}</td></tr>
+    `;
+  });
+});
+</script>
+<style>
+    .modal-content {
+    border: none;
+}
+
+.table td {
+    font-size: 0.9rem;
+    padding: 6px 10px;
+}
+
+.table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+
+
+.btn-success {
+    background: #5bb85b;
+    border: none;
+}
+  .btn-smx-blue {
+    border: 2px solid #006699;
+    color: #006699;
+    background: transparent;
+    border-radius: 30px;
+}
+
+.btn-smx-blue:hover {
+    background: #006699;
+    color: #fff;
+}
+</style>
+            <!-- Product 2 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="lockstitch" data-aos="fade-up" data-aos-delay="100">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Lockstitch</span>
+                        <img src="https://5.imimg.com/data5/ND/LC/OD/SELLER-12879506/single-needle-high-speed-direct-drive-full-lockstitch-machine.jpg"
+                             alt="SMX-8900"
+                             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>SMX – 8900 – D3</h3>
+                        <p>High-speed single needle lockstitch. Full direct-drive motor with auto back-tack and thread trimmer.</p>
+                       <button class="btn btn-smx-blue open-product"
+        data-bs-toggle="modal"
+        data-bs-target="#productModal1"
+
+        data-title="SMX – 8900 – D3 High-Speed Single Needle Lockstitch Machine"
+        data-img="https://5.imimg.com/data5/ND/LC/OD/SELLER-12879506/single-needle-high-speed-direct-drive-full-lockstitch-machine.jpg"
+        data-desc="High-speed single needle lockstitch machine with full direct-drive motor, auto back-tack and thread trimmer."
+
+        data-brand="SILVER SUN"
+        data-stitch="Lockstitch"
+        data-length="5mm"
+        data-speed="4500-5000 stitches/min"
+        data-model="SMX – 8900 – D3"
+        data-motor="Direct Drive"
+        data-stock="In Stock">
+
+    Enquire Now
+</button>
+                    </div>
+                </div>
+            </div>
+            <!--popup-->
+            <!-- Product Enquiry Modal -->
+<div class="modal fade" id="productModal1" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 overflow-hidden">
+
+      <div class="modal-body p-4">
+
+        <div class="row g-4">
+
+          <!-- LEFT: IMAGE -->
+          <div class="col-lg-6 text-center border-end">
+            <img id="pImage1" src="https://5.imimg.com/data5/ND/LC/OD/SELLER-12879506/single-needle-high-speed-direct-drive-full-lockstitch-machine.jpg" class="img-fluid" style="max-height:350px;">
+            <div class="mt-3">
+             
+            </div>
+          </div>
+
+          <!-- RIGHT: DETAILS -->
+          <div class="col-lg-6">
+
+            <h4 id="pTitle1" class="fw-bold mb-3"></h4>
+
+           
+
+            <!-- SPEC TABLE -->
+            <table class="table table-sm">
+              <tbody id="pSpecs1">
+                <!-- Dynamic content -->
+              </tbody>
+            </table>
+
+            <p id="pDesc1" class="small text-muted"></p>
+
+            <!-- ENQUIRY FORM -->
+            <div class="border-top pt-3 mt-3">
+              <h6 class="fw-bold mb-2">Send Enquiry</h6>
+
+              <form>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="tel" class="form-control" placeholder="Mobile Number" required>
+                  </div>
+                  <div class="col-12">
+                    <textarea class="form-control" rows="2" placeholder="Message"></textarea>
+                  </div>
+                  <div class="col-12 text-end">
+                    <button class="btn btn-success px-4">Send Enquiry</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll(".open-product").forEach(btn => {
+  btn.addEventListener("click", function () {
+
+    // Basic Info
+    document.getElementById("pTitle1").innerText = this.dataset.title;
+    document.getElementById("pImage1").src = this.dataset.img;
+    document.getElementById("pDesc1").innerText = this.dataset.desc;
+
+    // Specs Table
+    document.getElementById("pSpecs1").innerHTML = `
+      <tr><td>Brand</td><td>${this.dataset.brand}</td></tr>
+      <tr><td>Stitching Method</td><td>${this.dataset.stitch}</td></tr>
+      <tr><td>Max Stitch Length</td><td>${this.dataset.length}</td></tr>
+      <tr><td>Max Sewing Speed</td><td>${this.dataset.speed}</td></tr>
+      <tr><td>Model Number</td><td>${this.dataset.model}</td></tr>
+      <tr><td>Motor</td><td>${this.dataset.motor}</td></tr>
+      <tr><td>Availability</td><td>${this.dataset.stock}</td></tr>
+    `;
+  });
+});
+</script>
+
+            <!-- Product 3 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="lockstitch" data-aos="fade-up" data-aos-delay="150">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Lockstitch</span>
+                        <img src="https://cpimg.tistatic.com/7960407/b/5/smx-s81-sewing-machine.png"
+                             alt="SMX-S81"
+                             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>SMX – S81 / S81H</h3>
+                        <p>Direct-drive high-speed single needle lockstitch with automatic thread trimmer and needle positioner.</p>
+                        <button class="btn btn-smx-blue open-product"
+        data-bs-toggle="modal"
+        data-bs-target="#productModal2"
+        data-title="SMX – S81 / S81H High-Speed Lockstitch Machine"
+        data-img="https://cpimg.tistatic.com/7960407/b/5/smx-s81-sewing-machine.png"
+        data-desc="Direct-drive high-speed single needle lockstitch with automatic thread trimmer and needle positioner."
+        data-brand="SILVER SUN"
+        data-stitch="Lockstitch"
+        data-length="5mm"
+        data-speed="5000 stitches/min"
+        data-model="SMX – S81 / S81H"
+        data-motor="Direct Drive"
+        data-stock="In Stock">
+
+    Enquire Now
+</button>
+                    </div>
+                </div>
+            </div>
+<!--popup-->
+ <!--popup-->
+            <!-- Product Enquiry Modal -->
+<div class="modal fade" id="productModal2" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 overflow-hidden">
+
+      <div class="modal-body p-4">
+
+        <div class="row g-4">
+
+          <!-- LEFT: IMAGE -->
+          <div class="col-lg-6 text-center border-end">
+            <img id="pImage2" src="https://cpimg.tistatic.com/7960407/b/5/smx-s81-sewing-machine.png" class="img-fluid" style="max-height:350px;">
+            <div class="mt-3">
+             
+            </div>
+          </div>
+
+          <!-- RIGHT: DETAILS -->
+          <div class="col-lg-6">
+
+            <h4 id="pTitle2" class="fw-bold mb-3"></h4>
+
+           
+
+            <!-- SPEC TABLE -->
+            <table class="table table-sm">
+              <tbody id="pSpecs2">
+                <!-- Dynamic content -->
+              </tbody>
+            </table>
+
+            <p id="pDesc2" class="small text-muted"></p>
+
+            <!-- ENQUIRY FORM -->
+            <div class="border-top pt-3 mt-3">
+              <h6 class="fw-bold mb-2">Send Enquiry</h6>
+
+              <form>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="tel" class="form-control" placeholder="Mobile Number" required>
+                  </div>
+                  <div class="col-12">
+                    <textarea class="form-control" rows="2" placeholder="Message"></textarea>
+                  </div>
+                  <div class="col-12 text-end">
+                    <button class="btn btn-success px-4">Send Enquiry</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll(".open-product").forEach(btn => {
+  btn.addEventListener("click", function () {
+
+    // Basic Info
+    document.getElementById("pTitle2").innerText = this.dataset.title;
+    document.getElementById("pImage2").src = this.dataset.img;
+    document.getElementById("pDesc2").innerText = this.dataset.desc;
+
+    // Specs Table
+    document.getElementById("pSpecs2").innerHTML = `
+      <tr><td>Brand</td><td>${this.dataset.brand}</td></tr>
+      <tr><td>Stitching Method</td><td>${this.dataset.stitch}</td></tr>
+      <tr><td>Max Stitch Length</td><td>${this.dataset.length}</td></tr>
+      <tr><td>Max Sewing Speed</td><td>${this.dataset.speed}</td></tr>
+      <tr><td>Model Number</td><td>${this.dataset.model}</td></tr>
+      <tr><td>Motor</td><td>${this.dataset.motor}</td></tr>
+      <tr><td>Availability</td><td>${this.dataset.stock}</td></tr>
+    `;
+  });
+});
+</script>
+            <!-- Product 4 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="lockstitch" data-aos="fade-up" data-aos-delay="200">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Lockstitch</span>
+                        <img src="https://d91ztqmtx7u1k.cloudfront.net/ClientContent/Images/Catalogue/silver-sun-high-speed-single-n-20240703131657549.jpg"
+                             alt="SMX-S9/S10"
+                             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>SMX – S9 / S10 / SD10</h3>
+                        <p>High-speed single needle lockstitch. Multiple configurations for diverse garment production needs.</p>
+                        <button class="btn btn-smx-blue open-product"
+        data-bs-toggle="modal"
+        data-bs-target="#productModal3"
+
+        data-title="SMX – S9 / S10 / SD10 High-Speed Single Needle Lockstitch Machine"
+        data-img="https://d91ztqmtx7u1k.cloudfront.net/ClientContent/Images/Catalogue/silver-sun-high-speed-single-n-20240703131657549.jpg"
+        data-desc="High-speed single needle lockstitch machine designed for versatile garment production. Available in multiple configurations to meet diverse industrial sewing requirements."
+
+        data-brand="SILVER SUN"
+        data-stitch="Lockstitch"
+        data-length="5mm"
+        data-speed="4500-5000 stitches/min"
+        data-model="SMX – S9 / S10 / SD10"
+        data-motor="Direct Drive"
+        data-stock="In Stock">
+
+    Enquire Now
+</button>
+                    </div>
+                </div>
+            </div>
+<!--popup-->
+            <!-- Product Enquiry Modal -->
+<div class="modal fade" id="productModal3" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 overflow-hidden">
+
+      <div class="modal-body p-4">
+
+        <div class="row g-4">
+
+          <!-- LEFT: IMAGE -->
+          <div class="col-lg-6 text-center border-end">
+            <img id="pImage3" src="https://d91ztqmtx7u1k.cloudfront.net/ClientContent/Images/Catalogue/silver-sun-high-speed-single-n-20240703131657549.jpg" class="img-fluid" style="max-height:350px;">
+            <div class="mt-3">
+              
+            </div>
+          </div>
+
+          <!-- RIGHT: DETAILS -->
+          <div class="col-lg-6">
+
+            <h4 id="pTitle3" class="fw-bold mb-3"></h4>
+
+           
+
+            <!-- SPEC TABLE -->
+            <table class="table table-sm">
+              <tbody id="pSpecs3">
+                <!-- Dynamic content -->
+              </tbody>
+            </table>
+
+            <p id="pDesc3" class="small text-muted"></p>
+
+            <!-- ENQUIRY FORM -->
+            <div class="border-top pt-3 mt-3">
+              <h6 class="fw-bold mb-2">Send Enquiry</h6>
+
+              <form>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="tel" class="form-control" placeholder="Mobile Number" required>
+                  </div>
+                  <div class="col-12">
+                    <textarea class="form-control" rows="2" placeholder="Message"></textarea>
+                  </div>
+                  <div class="col-12 text-end">
+                    <button class="btn btn-success px-4">Send Enquiry</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll(".open-product").forEach(btn => {
+  btn.addEventListener("click", function () {
+
+    // Basic Info
+    document.getElementById("pTitle3").innerText = this.dataset.title;
+    document.getElementById("pImage3").src = this.dataset.img;
+    document.getElementById("pDesc3").innerText = this.dataset.desc;
+
+    // Specs Table
+    document.getElementById("pSpecs3").innerHTML = `
+      <tr><td>Brand</td><td>${this.dataset.brand}</td></tr>
+      <tr><td>Stitching Method</td><td>${this.dataset.stitch}</td></tr>
+      <tr><td>Max Stitch Length</td><td>${this.dataset.length}</td></tr>
+      <tr><td>Max Sewing Speed</td><td>${this.dataset.speed}</td></tr>
+      <tr><td>Model Number</td><td>${this.dataset.model}</td></tr>
+      <tr><td>Motor</td><td>${this.dataset.motor}</td></tr>
+      <tr><td>Availability</td><td>${this.dataset.stock}</td></tr>
+    `;
+  });
+});
+</script>
+
+            <!-- Product 5 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="lockstitch" data-aos="fade-up" data-aos-delay="250">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Lockstitch</span>
+                        <img src="https://5.imimg.com/data5/DH/DT/DQ/SELLER-12879506/heavy-duty-single-needle-lock-stitch-machine-with-big-hook-500x500.jpg"
+                             alt="SMX-0202"
+                             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>SMX – 0202 / D / D3</h3>
+                        <p>Heavy-duty single needle lockstitch with big hook. Designed for denim, leather, and thick fabric.</p>
+                       <button class="btn btn-smx-blue open-product"
+        data-bs-toggle="modal"
+        data-bs-target="#productModal4"
+
+        data-title="SMX – 0202 / D / D3 Industrial Sewing Machine"
+        data-img="https://5.imimg.com/data5/DH/DT/DQ/SELLER-12879506/heavy-duty-single-needle-lock-stitch-machine-with-big-hook-500x500.jpg"
+        data-desc="Heavy-duty industrial sewing machine designed for durability and precision. Suitable for continuous operation in demanding garment production environments."
+
+        data-brand="SILVER SUN"
+        data-stitch="Lockstitch"
+        data-length="6mm"
+        data-speed="3000-4000 stitches/min"
+        data-model="SMX – 0202 / D / D3"
+        data-motor="Direct Drive"
+        data-stock="In Stock">
+
+    Enquire Now
+</button>
+                    </div>
+                </div>
+            </div>
+<!--popup-->
+            <!-- Product Enquiry Modal -->
+<div class="modal fade" id="productModal4" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 overflow-hidden">
+
+      <div class="modal-body p-4">
+
+        <div class="row g-4">
+
+          <!-- LEFT: IMAGE -->
+          <div class="col-lg-6 text-center border-end">
+            <img id="pImage4" src="https://5.imimg.com/data5/DH/DT/DQ/SELLER-12879506/heavy-duty-single-needle-lock-stitch-machine-with-big-hook-500x500.jpg" class="img-fluid" style="max-height:350px;">
+            <div class="mt-3">
+              
+            </div>
+          </div>
+
+          <!-- RIGHT: DETAILS -->
+          <div class="col-lg-6">
+
+            <h4 id="pTitle4" class="fw-bold mb-3"></h4>
+
+           
+
+            <!-- SPEC TABLE -->
+            <table class="table table-sm">
+              <tbody id="pSpecs4">
+                <!-- Dynamic content -->
+              </tbody>
+            </table>
+
+            <p id="pDesc4" class="small text-muted"></p>
+
+            <!-- ENQUIRY FORM -->
+            <div class="border-top pt-3 mt-3">
+              <h6 class="fw-bold mb-2">Send Enquiry</h6>
+
+              <form>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="tel" class="form-control" placeholder="Mobile Number" required>
+                  </div>
+                  <div class="col-12">
+                    <textarea class="form-control" rows="2" placeholder="Message"></textarea>
+                  </div>
+                  <div class="col-12 text-end">
+                    <button class="btn btn-success px-4">Send Enquiry</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll(".open-product").forEach(btn => {
+  btn.addEventListener("click", function () {
+
+    // Basic Info
+    document.getElementById("pTitle4").innerText = this.dataset.title;
+    document.getElementById("pImage4").src = this.dataset.img;
+    document.getElementById("pDesc4").innerText = this.dataset.desc;
+
+    // Specs Table
+    document.getElementById("pSpecs4").innerHTML = `
+      <tr><td>Brand</td><td>${this.dataset.brand}</td></tr>
+      <tr><td>Stitching Method</td><td>${this.dataset.stitch}</td></tr>
+      <tr><td>Max Stitch Length</td><td>${this.dataset.length}</td></tr>
+      <tr><td>Max Sewing Speed</td><td>${this.dataset.speed}</td></tr>
+      <tr><td>Model Number</td><td>${this.dataset.model}</td></tr>
+      <tr><td>Motor</td><td>${this.dataset.motor}</td></tr>
+      <tr><td>Availability</td><td>${this.dataset.stock}</td></tr>
+    `;
+  });
+});
+</script>
+            <!-- Product 6 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="overlock" data-aos="fade-up" data-aos-delay="300">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag" style="background:var(--smx-green);">Overlock</span>
+                        <img src="https://5.imimg.com/data5/FB/HV/TM/SELLER-12879506/high-speed-direct-drive-3-4-5-6-thread-overlock-machine.jpg"
+                             alt="SMX Overlock 3T"
+                             onerror="this.src='https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>SMX – 3 Thread Overlock</h3>
+                        <p>High-speed 3-thread overlock for seam finishing. Suitable for knits, wovens, and stretch fabrics.</p>
+                        <button class="btn btn-smx-blue open-product"
+        data-bs-toggle="modal"
+        data-bs-target="#productModal5"
+
+        data-title="SMX – 3 Thread Overlock Industrial Machine"
+        data-img="https://5.imimg.com/data5/FB/HV/TM/SELLER-12879506/high-speed-direct-drive-3-4-5-6-thread-overlock-machine.jpg"
+        data-desc="High-speed 3 thread overlock machine designed for neat edge finishing, trimming, and overedging of light to medium fabrics."
+
+        data-brand="SILVER SUN"
+        data-stitch="Overlock (3 Thread)"
+        data-length="Up to 4mm"
+        data-speed="5500-6500 stitches/min"
+        data-model="SMX – 3 Thread Overlock"
+        data-motor="Direct Drive"
+        data-stock="In Stock">
+
+    Enquire Now
+</button>
+                    </div>
+                </div>
+            </div>
+<!--popup-->
+            <!-- Product Enquiry Modal -->
+<div class="modal fade" id="productModal5" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 overflow-hidden">
+
+      <div class="modal-body p-4">
+
+        <div class="row g-4">
+
+          <!-- LEFT: IMAGE -->
+          <div class="col-lg-6 text-center border-end">
+            <img id="pImage5" src="https://5.imimg.com/data5/FB/HV/TM/SELLER-12879506/high-speed-direct-drive-3-4-5-6-thread-overlock-machine.jpg" class="img-fluid" style="max-height:350px;">
+            <div class="mt-3">
+              
+            </div>
+          </div>
+
+          <!-- RIGHT: DETAILS -->
+          <div class="col-lg-6">
+
+            <h4 id="pTitle5" class="fw-bold mb-3"></h4>
+
+           
+
+            <!-- SPEC TABLE -->
+            <table class="table table-sm">
+              <tbody id="pSpecs5">
+                <!-- Dynamic content -->
+              </tbody>
+            </table>
+
+            <p id="pDesc5" class="small text-muted"></p>
+
+            <!-- ENQUIRY FORM -->
+            <div class="border-top pt-3 mt-3">
+              <h6 class="fw-bold mb-2">Send Enquiry</h6>
+
+              <form>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="tel" class="form-control" placeholder="Mobile Number" required>
+                  </div>
+                  <div class="col-12">
+                    <textarea class="form-control" rows="2" placeholder="Message"></textarea>
+                  </div>
+                  <div class="col-12 text-end">
+                    <button class="btn btn-success px-4">Send Enquiry</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll(".open-product").forEach(btn => {
+  btn.addEventListener("click", function () {
+
+    // Basic Info
+    document.getElementById("pTitle5").innerText = this.dataset.title;
+    document.getElementById("pImage5").src = this.dataset.img;
+    document.getElementById("pDesc5").innerText = this.dataset.desc;
+
+    // Specs Table
+    document.getElementById("pSpecs5").innerHTML = `
+      <tr><td>Brand</td><td>${this.dataset.brand}</td></tr>
+      <tr><td>Stitching Method</td><td>${this.dataset.stitch}</td></tr>
+      <tr><td>Max Stitch Length</td><td>${this.dataset.length}</td></tr>
+      <tr><td>Max Sewing Speed</td><td>${this.dataset.speed}</td></tr>
+      <tr><td>Model Number</td><td>${this.dataset.model}</td></tr>
+      <tr><td>Motor</td><td>${this.dataset.motor}</td></tr>
+      <tr><td>Availability</td><td>${this.dataset.stock}</td></tr>
+    `;
+  });
+});
+</script>
+            <!-- Product 7 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="overlock" data-aos="fade-up" data-aos-delay="350">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag" style="background:var(--smx-green);">Overlock</span>
+                        <img src="https://5.imimg.com/data5/UW/KM/QE/SELLER-12879506/direct-drive-high-speed-3-4-5-6-thread-over-lock-sewing-machine.jpg"
+                             alt="SMX Overlock 5T"
+                             onerror="this.src='https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>SMX – 5 Thread Overlock</h3>
+                        <p>5-thread safety stitch overlock machine. Combines chain stitch and overlock for superior seam strength.</p>
+                        <button class="btn btn-smx-blue open-product"
+        data-bs-toggle="modal"
+        data-bs-target="#productModal6"
+
+        data-title="SMX – 5 Thread Overlock Industrial Machine"
+        data-img="https://5.imimg.com/data5/UW/KM/QE/SELLER-12879506/direct-drive-high-speed-3-4-5-6-thread-over-lock-sewing-machine.jpg"
+        data-desc="High-speed 5 thread overlock machine with safety stitch, ideal for strong seam construction and edge finishing in industrial garment production."
+
+        data-brand="SILVER SUN"
+        data-stitch="Overlock (5 Thread Safety Stitch)"
+        data-length="Up to 5mm"
+        data-speed="5000-6000 stitches/min"
+        data-model="SMX – 5 Thread Overlock"
+        data-motor="Direct Drive"
+        data-stock="In Stock">
+
+    Enquire Now
+</button>
+                    </div>
+                </div>
+            </div>
+<!--popup-->
+            <!-- Product Enquiry Modal -->
+<div class="modal fade" id="productModal6" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 overflow-hidden">
+
+      <div class="modal-body p-4">
+
+        <div class="row g-4">
+
+          <!-- LEFT: IMAGE -->
+          <div class="col-lg-6 text-center border-end">
+            <img id="pImage6" src="https://5.imimg.com/data5/UW/KM/QE/SELLER-12879506/direct-drive-high-speed-3-4-5-6-thread-over-lock-sewing-machine.jpg" class="img-fluid" style="max-height:350px;">
+            <div class="mt-3">
+             
+            </div>
+          </div>
+
+          <!-- RIGHT: DETAILS -->
+          <div class="col-lg-6">
+
+            <h4 id="pTitle6" class="fw-bold mb-3"></h4>
+
+           
+
+            <!-- SPEC TABLE -->
+            <table class="table table-sm">
+              <tbody id="pSpecs6">
+                <!-- Dynamic content -->
+              </tbody>
+            </table>
+
+            <p id="pDesc6" class="small text-muted"></p>
+
+            <!-- ENQUIRY FORM -->
+            <div class="border-top pt-3 mt-3">
+              <h6 class="fw-bold mb-2">Send Enquiry</h6>
+
+              <form>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="tel" class="form-control" placeholder="Mobile Number" required>
+                  </div>
+                  <div class="col-12">
+                    <textarea class="form-control" rows="2" placeholder="Message"></textarea>
+                  </div>
+                  <div class="col-12 text-end">
+                    <button class="btn btn-success px-4">Send Enquiry</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll(".open-product").forEach(btn => {
+  btn.addEventListener("click", function () {
+
+    // Basic Info
+    document.getElementById("pTitle6").innerText = this.dataset.title;
+    document.getElementById("pImage6").src = this.dataset.img;
+    document.getElementById("pDesc6").innerText = this.dataset.desc;
+
+    // Specs Table
+    document.getElementById("pSpecs6").innerHTML = `
+      <tr><td>Brand</td><td>${this.dataset.brand}</td></tr>
+      <tr><td>Stitching Method</td><td>${this.dataset.stitch}</td></tr>
+      <tr><td>Max Stitch Length</td><td>${this.dataset.length}</td></tr>
+      <tr><td>Max Sewing Speed</td><td>${this.dataset.speed}</td></tr>
+      <tr><td>Model Number</td><td>${this.dataset.model}</td></tr>
+      <tr><td>Motor</td><td>${this.dataset.motor}</td></tr>
+      <tr><td>Availability</td><td>${this.dataset.stock}</td></tr>
+    `;
+  });
+});
+</script>
+            <!-- Product 8 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="special" data-aos="fade-up" data-aos-delay="400">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag" style="background:#e07b00;">Special</span>
+                        <img src="https://5.imimg.com/data5/DT/ZE/AY/SELLER-12879506/v1-5-flatlock-min.jpg"
+                             alt="SMX Flatbed Interlock"
+                             onerror="this.src='https://images.unsplash.com/photo-1516110833967-0b5716ca1387?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>SMX – Flatbed Interlock</h3>
+                        <p>Flatbed interlock for sportswear and activewear. Produces flat, comfortable seams on stretch fabrics.</p>
+                        <button class="btn btn-smx-blue open-product"
+        data-bs-toggle="modal"
+        data-bs-target="#productModal7"
+
+        data-title="SMX – Flatbed Interlock Industrial Machine"
+        data-img="https://5.imimg.com/data5/DT/ZE/AY/SELLER-12879506/v1-5-flatlock-min.jpg"
+        data-desc="High-speed flatbed interlock machine designed for smooth, stretchable seams and professional finishing in knit garments."
+
+        data-brand="SILVER SUN"
+        data-stitch="Interlock (Flatbed)"
+        data-length="Up to 4.5mm"
+        data-speed="4000-5000 stitches/min"
+        data-model="SMX – Flatbed Interlock"
+        data-motor="Direct Drive"
+        data-stock="In Stock">
+
+    Enquire Now
+</button>
+                    </div>
+                </div>
+            </div>
+<!--popup-->
+            <!-- Product Enquiry Modal -->
+<div class="modal fade" id="productModal7" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 overflow-hidden">
+
+      <div class="modal-body p-4">
+
+        <div class="row g-4">
+
+          <!-- LEFT: IMAGE -->
+          <div class="col-lg-6 text-center border-end">
+            <img id="pImage7" src="https://5.imimg.com/data5/DT/ZE/AY/SELLER-12879506/v1-5-flatlock-min.jpg" class="img-fluid" style="max-height:350px;">
+            <div class="mt-3">
+             
+            </div>
+          </div>
+
+          <!-- RIGHT: DETAILS -->
+          <div class="col-lg-6">
+
+            <h4 id="pTitle7" class="fw-bold mb-3"></h4>
+
+           
+
+            <!-- SPEC TABLE -->
+            <table class="table table-sm">
+              <tbody id="pSpecs7">
+                <!-- Dynamic content -->
+              </tbody>
+            </table>
+
+            <p id="pDesc7" class="small text-muted"></p>
+
+            <!-- ENQUIRY FORM -->
+            <div class="border-top pt-3 mt-3">
+              <h6 class="fw-bold mb-2">Send Enquiry</h6>
+
+              <form>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="tel" class="form-control" placeholder="Mobile Number" required>
+                  </div>
+                  <div class="col-12">
+                    <textarea class="form-control" rows="2" placeholder="Message"></textarea>
+                  </div>
+                  <div class="col-12 text-end">
+                    <button class="btn btn-success px-4">Send Enquiry</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll(".open-product").forEach(btn => {
+  btn.addEventListener("click", function () {
+
+    // Basic Info
+    document.getElementById("pTitle7").innerText = this.dataset.title;
+    document.getElementById("pImage7").src = this.dataset.img;
+    document.getElementById("pDesc7").innerText = this.dataset.desc;
+
+    // Specs Table
+    document.getElementById("pSpecs7").innerHTML = `
+      <tr><td>Brand</td><td>${this.dataset.brand}</td></tr>
+      <tr><td>Stitching Method</td><td>${this.dataset.stitch}</td></tr>
+      <tr><td>Max Stitch Length</td><td>${this.dataset.length}</td></tr>
+      <tr><td>Max Sewing Speed</td><td>${this.dataset.speed}</td></tr>
+      <tr><td>Model Number</td><td>${this.dataset.model}</td></tr>
+      <tr><td>Motor</td><td>${this.dataset.motor}</td></tr>
+      <tr><td>Availability</td><td>${this.dataset.stock}</td></tr>
+    `;
+  });
+});
+</script>
+        </div><!-- /row -->
+    </div>
+</section>
+
+<!-- =============================================
+     BRAND HIGHLIGHT BANNER
+============================================= 
+<section class="brand-banner">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5" data-aos="fade-right">
+                
+                <h3 class="fw-bold mt-4 mb-3" style="font-size:1.8rem;">Why Silversun?</h3>
+                <p class="opacity-75 lh-lg">Silversun machines combine Japanese precision engineering with Taiwan manufacturing excellence. Built for continuous production environments, they deliver unmatched speed, reliability, and stitch quality.</p>
+                <div class="d-flex gap-3 mt-4 flex-wrap">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-circle-check" style="color:white;"></i>
+                        <span style="font-size:13px;">Direct-Drive Motors</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-circle-check" style="color:white;"></i> 
+                        <span style="font-size:13px;">Auto Thread Trimmer</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-circle-check" style="color:white;"></i>
+                        <span style="font-size:13px;">Energy Efficient</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-circle-check" style="color:white;"></i>
+                        <span style="font-size:13px;">AMC Support Available</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="row g-4 text-center">
+                    <div class="col-4 brand-stat">
+                        <h4>26+</h4>
+                        <p>Models Available</p>
+                    </div>
+                    <div class="col-4 brand-stat">
+                        <h4>5500</h4>
+                        <p>Max SPM Speed</p>
+                    </div>
+                    <div class="col-4 brand-stat">
+                        <h4>55+</h4>
+                        <p>Years Trusted</p>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </div>
+</section>-->
+<!-- =============================================
+     WHY SILVERSUN — dark banner, exact cerliani.html
+============================================= -->
+<section class="why-banner">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-label" style="color:var(--smx-cyan);">The Silversun Difference</span>
+            <h2 class="fw-bold" style="font-size:2rem;">Built for Industrial Performance</h2>
+        </div>
+        <div class="row g-0 text-center">
+            <div class="col-md-3 why-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="why-icon mx-auto"><i class="fa-solid fa-bolt-lightning"></i></div>
+                <h6>High Speed</h6>
+                <p>Up to 5,500 SPM on lockstitch models. Zero skip stitches even at continuous peak operating speed.</p>
+            </div>
+            <div class="col-md-3 why-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="why-icon mx-auto"><i class="fa-solid fa-plug-circle-bolt"></i></div>
+                <h6>Direct-Drive Motors</h6>
+                <p>Energy-saving direct-drive technology — quieter, cooler, and lower maintenance than clutch motor machines.</p>
+            </div>
+            <div class="col-md-3 why-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="why-icon mx-auto"><i class="fa-solid fa-scissors"></i></div>
+                <h6>Auto Thread Trimmer</h6>
+                <p>Built-in automatic thread trimmer and back-tack on all models for faster, cleaner production output.</p>
+            </div>
+            <div class="col-md-3 why-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="why-icon mx-auto"><i class="fa-solid fa-layer-group"></i></div>
+                <h6>Every Fabric Type</h6>
+                <p>From delicate chiffon to heavy denim — Silversun has a dedicated model for every fabric and stitch requirement.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =============================================
+     FEATURES STRIP — green (same as index.html)
+============================================= 
+<section class="features-strip">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-4 fstrip-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="fstrip-icon"><i class="fa-solid fa-globe"></i></div>
+                <h6 class="fw-bold mb-1">Global Importers</h6>
+                <p class="small opacity-75 mb-0">Sourcing best-in-class machines from Japan, Taiwan & Europe</p>
+            </div>
+            <div class="col-md-4 fstrip-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="fstrip-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h6 class="fw-bold mb-1">Expert Service</h6>
+                <p class="small opacity-75 mb-0">Certified technicians, AMC contracts & genuine spare parts</p>
+            </div>
+            <div class="col-md-4 fstrip-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="fstrip-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h6 class="fw-bold mb-1">Results Driven</h6>
+                <p class="small opacity-75 mb-0">98% customer satisfaction across India since 1970</p>
+            </div>
+        </div>
+    </div>
+</section>-->
+
+<!-- =============================================
+     FOOTER — exact from index.html
+============================================= -->
+<footer class="main-footer">
+    <div class="container footer-content">
+        <div class="row g-5">
+            
+            <div class="col-lg-4 ">
+                <!-- Logo Instead of Text -->
+                <img src="smx1.png" alt="SMX India Logo" style="width:150px; ">
+
+                <p class="opacity-75 mt-3">
+                    Leading the Indian market with premium industrial sewing and embroidery technology since 1970 to 1994.
+                </p>
+
+                <div class="d-flex gap-3 mt-4">
+                    <a href="https://www.facebook.com/Smxindia/" class="btn btn-outline-light btn-sm rounded-circle">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/smxindia" class="btn btn-outline-light btn-sm rounded-circle">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://api.whatsapp.com/send?phone=917506625436" class="btn btn-outline-light btn-sm rounded-circle">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="smxindia15@gmail.com" class="btn btn-outline-light btn-sm rounded-circle">
+                       <i class="fa-solid fa-envelope"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@smxindia" class="btn btn-outline-light btn-sm rounded-circle">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/company/sewing-machine-exchange-india/" class="btn btn-outline-light btn-sm rounded-circle">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 footer-links">
+                <h6 class="footer-heading">Company</h6>
+                <a href="#">About Us</a>
+                <a href="#brands">Our Brands</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div class="col-lg-6 footer-contact-info">
+                <h6 class="footer-heading">Support</h6>
+                <p class="mb-2"><i class="fa-solid fa-envelope me-2"></i>smxindia15@gmail.com</p>
+                <p class="mb-2"><i class="fa-solid fa-phone me-2"></i> 7506625436 / 9324613436</p>
+                <p class="mb-2"><i class="fa-solid fa-location-dot me-2"></i>
+                    The Tarun Plastic Estate, Andheri East,<br> Mumbai, Maharashtra 400069
+                </p>
+            </div>
+
+        </div>
+    </div>
+</footer>
+<style>
+    .main-footer img {
+    max-width: 100px;
+    height: auto;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true, easing: 'ease-out-cubic' });
+
+    // Filter functionality
+    function filterCards(category, btn) {
+        // Toggle active button
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const items = document.querySelectorAll('.product-item');
+        let count = 0;
+        items.forEach(item => {
+            const match = category === 'all' || item.dataset.category === category;
+            item.style.display = match ? '' : 'none';
+            if (match) count++;
+        });
+        document.getElementById('results-count').textContent = `Showing ${count} product${count !== 1 ? 's' : ''}`;
+    }
+</script>
+</body>
+</html>

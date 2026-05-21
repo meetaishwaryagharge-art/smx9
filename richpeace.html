@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Richpeace Machines | SMX India</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        /* =============================================
+           ROOT — copied exactly from index.html
+        ============================================= */
+        :root {
+            --smx-blue:  #006699;
+            --smx-cyan:  #00a0e9;
+            --smx-green: #28a745;
+            --smx-dark:  #0b1d2e;
+            --glass-bg:  rgba(255, 255, 255, 0.95);
+        }
+
+        body { font-family: 'Montserrat', sans-serif; color: #444; overflow-x: hidden; }
+
+        /* =============================================
+           NAVBAR — exact from index.html
+        ============================================= */
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+        }
+        .nav-link { font-weight: 600; color: var(--smx-blue) !important; transition: 0.3s; }
+        .nav-link:hover { color: var(--smx-cyan) !important; transform: translateY(-2px); }
+        .nav-link.active { color: var(--smx-cyan) !important; }
+
+        .btn-search {
+            border: 2px solid #006699;
+            color: #006699;
+            border-radius: 50px;
+            font-weight: bold;
+            padding: 5px 20px;
+            transition: 0.3s;
+        }
+        .btn-search:hover { background: #006699; color: white; }
+        .logo { height: 70px; }
+
+        /* HERO SECTION */
+        .hero-carousel {
+            background: url("richpeace.png") center/cover no-repeat;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-carousel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                120deg,
+                rgba(0,102,153,0.85),
+                rgba(0,160,233,0.75)
+            );
+        }
+
+        .hero-carousel .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+        }
+
+        .machine-img {
+            filter: drop-shadow(0 30px 50px rgba(0,0,0,0.3));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* =============================================
+           INTRO STRIP
+        ============================================= */
+        .intro-strip { background: #28a745; border-bottom: 1px solid #eee; padding: 32px 0; }
+        .intro-item { border-right: 1px solid rgba(255,255,255,0.25); }
+        .intro-item:last-child { border-right: none; }
+        .intro-item i  { color: white; font-size: 1.6rem; margin-bottom: 8px; }
+        .intro-item h6 { font-weight: 700; font-size: 0.85rem; color: white; margin-bottom: 2px; }
+        .intro-item p  { font-size: 0.78rem; color: white; margin: 0; }
+
+        /* =============================================
+           ABOUT RICHPEACE
+        ============================================= */
+        .about-section { background: #f8f9fa; padding: 65px 0; }
+        .section-label {
+            font-size: 11px; font-weight: 700; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--smx-cyan);
+            display: block; margin-bottom: 10px;
+        }
+        .accent-bar {
+            width: 50px; height: 4px;
+            background: linear-gradient(90deg, var(--smx-blue), var(--smx-cyan));
+            border-radius: 2px; margin-bottom: 22px;
+        }
+        .img-showcase { border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,102,153,0.13); position: relative; }
+        .img-showcase img { width: 100%; height: 340px; object-fit: cover; display: block; }
+        .img-overlay-badge {
+            position: absolute; bottom: 20px; left: 20px;
+            background: rgba(0,102,153,0.92); color: white;
+            padding: 10px 18px; border-radius: 8px;
+            font-size: 12px; font-weight: 700;
+        }
+
+        /* =============================================
+           FILTER / SORT BAR
+        ============================================= */
+        .filter-bar {
+            background: white;
+            border-bottom: 1px solid #eee;
+            padding: 18px 0;
+            position: sticky;
+            top: 88px;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .filter-btn {
+            border: 1.5px solid #ddd;
+            background: white;
+            color: #555;
+            border-radius: 50px;
+            padding: 6px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--smx-blue);
+            color: white;
+            border-color: var(--smx-blue);
+        }
+        .results-count { font-size: 13px; color: #888; font-weight: 500; }
+
+        /* =============================================
+           PRODUCT GRID
+        ============================================= */
+        .product-section { background: #f8f9fa; padding: 50px 0 70px; }
+
+        .product-card {
+            background: white;
+            border-radius: 14px;
+            border: 1.5px solid #eee;
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 45px rgba(0,102,153,0.13);
+            border-color: var(--smx-cyan);
+        }
+
+        .product-img-wrapper {
+            background: #f9fbfd;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-img-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: 0.5s ease;
+        }
+        .product-card:hover .product-img-wrapper img { transform: scale(1.07); }
+
+        .product-tag {
+            position: absolute;
+            top: 12px; left: 12px;
+            background: var(--smx-cyan);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-body {
+            padding: 18px 20px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid #f0f0f0;
+        }
+        .product-body h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--smx-dark);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+        .product-body p {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            flex: 1;
+        }
+        .btn-enquire {
+            background: transparent;
+            border: 1.5px solid var(--smx-blue);
+            color: var(--smx-blue);
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 7px 18px;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            align-self: flex-start;
+        }
+        .btn-enquire:hover {
+            background: var(--smx-blue);
+            color: white;
+        }
+
+        /* =============================================
+           WHY RICHPEACE DARK BANNER
+        ============================================= */
+        .why-banner { background: var(--smx-blue); padding: 70px 0; color: white; }
+        .why-icon {
+            width: 65px; height: 65px;
+            background: rgba(0,160,233,0.15);
+            border: 1.5px solid rgba(0,160,233,0.3);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 18px;
+        }
+        .why-icon i { color: white; font-size: 1.5rem; }
+        .why-card { padding: 30px 20px; border-right: 1px solid rgba(255,255,255,0.08); }
+        .why-card:last-child { border-right: none; }
+        .why-card h6 { font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; }
+        .why-card p  { font-size: 0.82rem; opacity: 0.65; line-height: 1.7; margin: 0; }
+
+        /* =============================================
+           FEATURES STRIP
+        ============================================= */
+        .features-strip {
+            background: var(--smx-green);
+            padding: 45px 0;
+            color: white;
+        }
+        .fstrip-item { border-right: 1px solid rgba(255,255,255,0.2); }
+        .fstrip-item:last-child { border-right: none; }
+        .fstrip-icon {
+            width: 60px; height: 60px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 14px;
+            font-size: 1.4rem;
+        }
+
+        /* =============================================
+           FOOTER — exact from index.html
+        ============================================= */
+        .main-footer {
+            background: #0b1d2e;
+            padding: 80px 0 20px;
+            position: relative;
+            color: white;
+        }
+        .footer-heading {
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--smx-cyan);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: 0.3s;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .footer-links a:hover {
+            color: var(--smx-cyan);
+            transform: translateX(5px);
+        }
+        .footer-contact-info i { color: var(--smx-cyan); }
+        .main-footer .btn-outline-light { border-color: rgba(255,255,255,0.5); }
+        .main-footer .btn-outline-light:hover {
+            background-color: var(--smx-green);
+            border-color: var(--smx-green);
+        }
+
+        /* Modal & table styles */
+        .modal-content { border: none; }
+        .table td { font-size: 0.9rem; padding: 6px 10px; }
+        .table tr:nth-child(even) { background: #f8f9fa; }
+        .btn-success { background: #5bb85b; border: none; }
+        .btn-smx-blue {
+            border: 2px solid #006699;
+            color: #006699;
+            background: transparent;
+            border-radius: 30px;
+        }
+        .btn-smx-blue:hover {
+            background: #006699;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<!-- =============================================
+     NAVBAR — exact from index.html
+============================================= -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <img src="smx.jpg" class="logo" alt="SMX India">
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#smxNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="smxNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="aboutus.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="silversun.html">Silversun</a></li>
+                <li class="nav-item"><a class="nav-link" href="cerliani.html">Cerliani</a></li>
+                <li class="nav-item"><a class="nav-link" href="juki.html">Juki</a></li>
+                <li class="nav-item"><a class="nav-link active" href="richpeace.html">Richpeace</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+            <a href="#" class="btn btn-search"><i class="fa-solid fa-magnifying-glass me-2"></i>Search</a>
+        </div>
+    </div>
+</nav>
+
+<!-- =============================================
+     HERO
+============================================= -->
+<header class="hero-carousel">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <h1 class="hero-title text-white mb-4">
+                    Richpeace Machines
+                </h1>
+                <p class="lead text-white opacity-75 mb-4">
+                    Advanced CAD/CAM cutting, embroidery &amp; automation solutions for modern garment factories
+                </p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- =============================================
+     INTRO STRIP — green
+============================================= -->
+<div class="intro-strip">
+    <div class="container">
+        <div class="row text-center g-3">
+            <div class="col-6 col-md-3 intro-item" data-aos="fade-up" data-aos-delay="50">
+                <i class="fa-solid fa-microchip mb-2 d-block"></i>
+                <h6>Smart Automation</h6>
+                <p>AI-driven cutting &amp; embroidery</p>
+            </div>
+            <div class="col-6 col-md-3 intro-item" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-circle-check mb-2 d-block"></i>
+                <h6>ISO Certified</h6>
+                <p>International quality standard</p>
+            </div>
+            <div class="col-6 col-md-3 intro-item" data-aos="fade-up" data-aos-delay="150">
+                <i class="fa-solid fa-truck-fast mb-2 d-block"></i>
+                <h6>Pan-India Delivery</h6>
+                <p>Fast &amp; safe shipping</p>
+            </div>
+            <div class="col-6 col-md-3 intro-item" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-headset mb-2 d-block"></i>
+                <h6>AMC Support</h6>
+                <p>Certified service team</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =============================================
+     ABOUT RICHPEACE
+============================================= -->
+<section class="about-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="img-showcase">
+                    <img src="https://www.richpeace.com/uploadfile/202203/a2b7dd9bc7bca65.jpg"
+                         alt="Richpeace Machine"
+                         onerror="this.src='https://images.unsplash.com/photo-1581091870622-1c9e4f9acf6d?auto=format&fit=crop&w=700&q=80'">
+                    <div class="img-overlay-badge"><i class="fa-solid fa-gear me-2"></i>Production Ready</div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <span class="section-label">About Richpeace</span>
+                <div class="accent-bar"></div>
+                <h2 class="fw-bold mb-4" style="font-size:2rem; color:var(--smx-dark);">
+                    Intelligent Automation for<br>Modern Garment Production
+                </h2>
+                <p style="font-size:0.92rem; color:#666; line-height:1.8;" class="mb-3">
+                    Richpeace Group is a leading Chinese manufacturer specialising in computerised embroidery machines, automated fabric cutting systems, and CAD/CAM software solutions. With over 30 years of R&amp;D experience, Richpeace products are trusted by garment factories across 100+ countries.
+                </p>
+                <p style="font-size:0.92rem; color:#666; line-height:1.8;" class="mb-4">
+                    SMX India is the authorised distributor of Richpeace machines in Mumbai and across India, offering the complete range from multi-head embroidery and automatic spreading to precision knife-cutting systems and pattern-making software.
+                </p>
+                <div class="d-flex gap-4 flex-wrap">
+                    <div>
+                        <h4 class="fw-bold mb-0" style="color:var(--smx-blue);">20+</h4>
+                        <small style="color:#888;">Models Available</small>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0" style="color:var(--smx-blue);">30+</h4>
+                        <small style="color:#888;">Years of R&amp;D</small>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0" style="color:var(--smx-blue);">100+</h4>
+                        <small style="color:#888;">Countries Served</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =============================================
+     FILTER / SORT BAR
+============================================= -->
+<div class="filter-bar">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span style="font-size:13px;font-weight:700;color:#333;margin-right:6px;">Filter:</span>
+                <button class="filter-btn active" onclick="filterCards('all', this)">All Machines</button>
+                <button class="filter-btn" onclick="filterCards('embroidery', this)">Embroidery</button>
+                <button class="filter-btn" onclick="filterCards('cutting', this)">Cutting</button>
+                <button class="filter-btn" onclick="filterCards('spreading', this)">Spreading</button>
+                <button class="filter-btn" onclick="filterCards('software', this)">CAD Software</button>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="results-count" id="results-count">Showing 8 products</span>
+                <select class="form-select form-select-sm" style="width:170px;font-size:13px;border-radius:50px;">
+                    <option>Default Sorting</option>
+                    <option>Newest First</option>
+                    <option>Name A–Z</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =============================================
+     PRODUCT GRID
+============================================= -->
+<section class="product-section">
+    <div class="container">
+        <div class="row g-4" id="product-grid">
+
+            <!-- Product 1 — Multi-Head Embroidery -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="embroidery" data-aos="fade-up" data-aos-delay="50">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Embroidery</span>
+                        <img src="https://cpimg.tistatic.com/04344597/b/4/Multi-Head-Embroidery-Machine.jpg"
+                             alt="Richpeace Multi-Head Embroidery"
+                             onerror="this.src='https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>RPET – Multi-Head Embroidery Machine</h3>
+                        <p>High-speed computerised multi-head embroidery for logo, monogram, and decorative patterns on garments and accessories.</p>
+                        <button class="btn btn-smx-blue open-product"
+                            data-bs-toggle="modal"
+                            data-bs-target="#rpModal1"
+                            data-title="Richpeace RPET Multi-Head Embroidery Machine"
+                            data-img="https://cpimg.tistatic.com/04344597/b/4/Multi-Head-Embroidery-Machine.jpg"
+                            data-desc="High-speed computerised multi-head embroidery machine supporting USB design import, suitable for garments, caps, and flat goods."
+                            data-brand="Richpeace"
+                            data-stitch="Embroidery"
+                            data-length="Up to 12.1mm"
+                            data-speed="1,200 RPM"
+                            data-model="RPET-C Series"
+                            data-motor="Servo Motor"
+                            data-stock="In Stock">
+                            Enquire Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 1 -->
+            <div class="modal fade" id="rpModal1" tabindex="-1">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                    <div class="modal-content rounded-4 overflow-hidden">
+                        <div class="modal-body p-4">
+                            <div class="row g-4">
+                                <div class="col-lg-6 text-center border-end">
+                                    <img id="rpImg1" src="https://cpimg.tistatic.com/04344597/b/4/Multi-Head-Embroidery-Machine.jpg" class="img-fluid" style="max-height:350px;">
+                                   
+                                </div>
+                                <div class="col-lg-6">
+                                    <h4 id="rpTitle1" class="fw-bold mb-3"></h4>
+                                    <table class="table table-sm"><tbody id="rpSpecs1"></tbody></table>
+                                    <p id="rpDesc1" class="small text-muted"></p>
+                                    <div class="border-top pt-3 mt-3">
+                                        <h6 class="fw-bold mb-2">Send Enquiry</h6>
+                                        <div class="row g-2">
+                                            <div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name"></div>
+                                            <div class="col-md-6"><input type="tel" class="form-control" placeholder="Mobile Number"></div>
+                                            <div class="col-12"><textarea class="form-control" rows="2" placeholder="Message"></textarea></div>
+                                            <div class="col-12 text-end"><button class="btn btn-success px-4">Send Enquiry</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 — Automatic Fabric Cutter -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="cutting" data-aos="fade-up" data-aos-delay="100">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Cutting</span>
+                        <img src="https://www.richpeace.com/uploadfile/202210/d643bd9a8466d20.png"
+                             alt="Richpeace Auto Cutter"
+                             onerror="this.src='https://images.unsplash.com/photo-1581091870622-1c9e4f9acf6d?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>RPCM – Automatic Fabric Cutter</h3>
+                        <p>Precision computerised automatic fabric cutting system with vacuum hold-down. Cuts up to 100 plies simultaneously.</p>
+                        <button class="btn btn-smx-blue open-product"
+                            data-bs-toggle="modal"
+                            data-bs-target="#rpModal2"
+                            data-title="Richpeace RPCM Automatic Fabric Cutter"
+                            data-img="https://www.richpeace.com/uploadfile/202210/d643bd9a8466d20.png"
+                            data-desc="Computerised automatic cutter with vacuum table, precision knife-cut for multi-ply fabric cutting in large garment factories."
+                            data-brand="Richpeace"
+                            data-stitch="Automatic Cutting"
+                            data-length="—"
+                            data-speed="Up to 1 m/s cutting speed"
+                            data-model="RPCM-180 / 220"
+                            data-motor="Servo Motor"
+                            data-stock="In Stock">
+                            Enquire Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 2 -->
+            <div class="modal fade" id="rpModal2" tabindex="-1">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                    <div class="modal-content rounded-4 overflow-hidden">
+                        <div class="modal-body p-4">
+                            <div class="row g-4">
+                                <div class="col-lg-6 text-center border-end">
+                                    <img id="rpImg2" src="https://www.richpeace.com/uploadfile/202210/d643bd9a8466d20.png" class="img-fluid" style="max-height:350px;">
+                                </div>
+                                <div class="col-lg-6">
+                                    <h4 id="rpTitle2" class="fw-bold mb-3"></h4>
+                                    <table class="table table-sm"><tbody id="rpSpecs2"></tbody></table>
+                                    <p id="rpDesc2" class="small text-muted"></p>
+                                    <div class="border-top pt-3 mt-3">
+                                        <h6 class="fw-bold mb-2">Send Enquiry</h6>
+                                        <div class="row g-2">
+                                            <div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name"></div>
+                                            <div class="col-md-6"><input type="tel" class="form-control" placeholder="Mobile Number"></div>
+                                            <div class="col-12"><textarea class="form-control" rows="2" placeholder="Message"></textarea></div>
+                                            <div class="col-12 text-end"><button class="btn btn-success px-4">Send Enquiry</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 — Automatic Spreading Machine -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="spreading" data-aos="fade-up" data-aos-delay="150">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag" style="background:#28a745;">Spreading</span>
+                        <img src="https://www.richpeace.com/uploadfile/thumb/d61e4bbd6393c9111e6526ea173a7c8b/880x580_auto.jpg"
+                             alt="Richpeace Spreading Machine"
+                             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>RPAS – Automatic Fabric Spreader</h3>
+                        <p>Fully automated fabric spreading machine with tension control for consistent, wrinkle-free fabric lay-up.</p>
+                        <button class="btn btn-smx-blue open-product"
+                            data-bs-toggle="modal"
+                            data-bs-target="#rpModal3"
+                            data-title="Richpeace RPAS Automatic Fabric Spreader"
+                            data-img="https://www.richpeace.com/uploadfile/thumb/d61e4bbd6393c9111e6526ea173a7c8b/880x580_auto.jpg"
+                            data-desc="Automated spreader with programmable lay plans, tension controller, and edge alignment for accurate multi-ply spreading."
+                            data-brand="Richpeace"
+                            data-stitch="Fabric Spreading"
+                            data-length="—"
+                            data-speed="Up to 80 m/min"
+                            data-model="RPAS-180 / 220"
+                            data-motor="Servo Motor"
+                            data-stock="In Stock">
+                            Enquire Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 3 -->
+            <div class="modal fade" id="rpModal3" tabindex="-1">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                    <div class="modal-content rounded-4 overflow-hidden">
+                        <div class="modal-body p-4">
+                            <div class="row g-4">
+                                <div class="col-lg-6 text-center border-end">
+                                    <img id="rpImg3" src="https://www.richpeace.com/uploadfile/thumb/d61e4bbd6393c9111e6526ea173a7c8b/880x580_auto.jpg" class="img-fluid" style="max-height:350px;">
+                                    <div class="mt-3"><a href="#" class="small text-decoration-none text-primary">📄 Product Brochure</a></div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <h4 id="rpTitle3" class="fw-bold mb-3"></h4>
+                                    <table class="table table-sm"><tbody id="rpSpecs3"></tbody></table>
+                                    <p id="rpDesc3" class="small text-muted"></p>
+                                    <div class="border-top pt-3 mt-3">
+                                        <h6 class="fw-bold mb-2">Send Enquiry</h6>
+                                        <div class="row g-2">
+                                            <div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name"></div>
+                                            <div class="col-md-6"><input type="tel" class="form-control" placeholder="Mobile Number"></div>
+                                            <div class="col-12"><textarea class="form-control" rows="2" placeholder="Message"></textarea></div>
+                                            <div class="col-12 text-end"><button class="btn btn-success px-4">Send Enquiry</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 — Cap Embroidery Machine -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="embroidery" data-aos="fade-up" data-aos-delay="200">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Embroidery</span>
+                        <img src="https://www.richpeace.cn/uploadfile/202212/40d805a90114d9a.png"
+                             alt="Cap Embroidery Machine"
+                             onerror="this.src='https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>RPET – Cap / Flat Combo Embroidery</h3>
+                        <p>Dual-function embroidery machine for both flat goods and caps. Interchangeable frames with 15-colour thread support.</p>
+                        <button class="btn btn-smx-blue open-product"
+                            data-bs-toggle="modal"
+                            data-bs-target="#rpModal4"
+                            data-title="Richpeace RPET Cap &amp; Flat Combo Embroidery Machine"
+                            data-img="https://www.richpeace.cn/uploadfile/202212/40d805a90114d9a.png"
+                            data-desc="Versatile combo embroidery machine with swappable heads for cap and flat embroidery. Supports 15 thread colours with auto-colour change."
+                            data-brand="Richpeace"
+                            data-stitch="Embroidery"
+                            data-length="Up to 12.1mm"
+                            data-speed="1,000 RPM"
+                            data-model="RPET Combo Series"
+                            data-motor="Servo Motor"
+                            data-stock="In Stock">
+                            Enquire Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 4 -->
+            <div class="modal fade" id="rpModal4" tabindex="-1">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                    <div class="modal-content rounded-4 overflow-hidden">
+                        <div class="modal-body p-4">
+                            <div class="row g-4">
+                                <div class="col-lg-6 text-center border-end">
+                                    <img id="rpImg4" src="https://www.richpeace.cn/uploadfile/202212/40d805a90114d9a.png" class="img-fluid" style="max-height:350px;">
+                                    <div class="mt-3"><a href="#" class="small text-decoration-none text-primary">📄 Product Brochure</a></div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <h4 id="rpTitle4" class="fw-bold mb-3"></h4>
+                                    <table class="table table-sm"><tbody id="rpSpecs4"></tbody></table>
+                                    <p id="rpDesc4" class="small text-muted"></p>
+                                    <div class="border-top pt-3 mt-3">
+                                        <h6 class="fw-bold mb-2">Send Enquiry</h6>
+                                        <div class="row g-2">
+                                            <div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name"></div>
+                                            <div class="col-md-6"><input type="tel" class="form-control" placeholder="Mobile Number"></div>
+                                            <div class="col-12"><textarea class="form-control" rows="2" placeholder="Message"></textarea></div>
+                                            <div class="col-12 text-end"><button class="btn btn-success px-4">Send Enquiry</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 — CAD Pattern Software -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="software" data-aos="fade-up" data-aos-delay="250">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag" style="background:#e07b00;">CAD Software</span>
+                        <img src="https://www.richpeace.com/uploadfile/ueditor/image/20190125/1548399983438034.jpg"
+                             alt="Richpeace CAD Software"
+                             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>Richpeace Garment CAD System</h3>
+                        <p>Powerful pattern-making, grading, and marker-planning software for full garment development workflow.</p>
+                        <button class="btn btn-smx-blue open-product"
+                            data-bs-toggle="modal"
+                            data-bs-target="#rpModal5"
+                            data-title="Richpeace Garment CAD System"
+                            data-img="https://www.richpeace.com/uploadfile/ueditor/image/20190125/1548399983438034.jpg"
+                            data-desc="Comprehensive garment CAD software with pattern design, automatic grading, marker planning, and direct cutter output integration."
+                            data-brand="Richpeace"
+                            data-stitch="CAD Software"
+                            data-length="—"
+                            data-speed="—"
+                            data-model="RPCAD V10+"
+                            data-motor="—"
+                            data-stock="Available">
+                            Enquire Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 5 -->
+            <div class="modal fade" id="rpModal5" tabindex="-1">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                    <div class="modal-content rounded-4 overflow-hidden">
+                        <div class="modal-body p-4">
+                            <div class="row g-4">
+                                <div class="col-lg-6 text-center border-end">
+                                    <img id="rpImg5" src="https://www.richpeace.com/uploadfile/ueditor/image/20190125/1548399983438034.jpg" class="img-fluid" style="max-height:350px;">
+                                    <div class="mt-3"><a href="#" class="small text-decoration-none text-primary">📄 Product Brochure</a></div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <h4 id="rpTitle5" class="fw-bold mb-3"></h4>
+                                    <table class="table table-sm"><tbody id="rpSpecs5"></tbody></table>
+                                    <p id="rpDesc5" class="small text-muted"></p>
+                                    <div class="border-top pt-3 mt-3">
+                                        <h6 class="fw-bold mb-2">Send Enquiry</h6>
+                                        <div class="row g-2">
+                                            <div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name"></div>
+                                            <div class="col-md-6"><input type="tel" class="form-control" placeholder="Mobile Number"></div>
+                                            <div class="col-12"><textarea class="form-control" rows="2" placeholder="Message"></textarea></div>
+                                            <div class="col-12 text-end"><button class="btn btn-success px-4">Send Enquiry</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 — Single-Head Embroidery -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="embroidery" data-aos="fade-up" data-aos-delay="300">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Embroidery</span>
+                        <img src="https://i.ytimg.com/vi/ZxEtM74ujHY/maxresdefault.jpg"
+                             alt="Single Head Embroidery"
+                             onerror="this.src='https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>RPET – Single Head Embroidery</h3>
+                        <p>Compact single-head computerised embroidery machine ideal for sampling, small-batch production, and boutique studios.</p>
+                        <button class="btn btn-smx-blue open-product"
+                            data-bs-toggle="modal"
+                            data-bs-target="#rpModal6"
+                            data-title="Richpeace RPET Single Head Embroidery Machine"
+                            data-img="https://i.ytimg.com/vi/ZxEtM74ujHY/maxresdefault.jpg"
+                            data-desc="Compact single-head embroidery machine with 15 needles, USB design import, and large embroidery area. Perfect for sample rooms and boutiques."
+                            data-brand="Richpeace"
+                            data-stitch="Embroidery"
+                            data-length="Up to 12.1mm"
+                            data-speed="1,200 RPM"
+                            data-model="RPET-S Series"
+                            data-motor="Servo Motor"
+                            data-stock="In Stock">
+                            Enquire Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 6 -->
+            <div class="modal fade" id="rpModal6" tabindex="-1">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                    <div class="modal-content rounded-4 overflow-hidden">
+                        <div class="modal-body p-4">
+                            <div class="row g-4">
+                                <div class="col-lg-6 text-center border-end">
+                                    <img id="rpImg6" src="https://i.ytimg.com/vi/ZxEtM74ujHY/maxresdefault.jpg" class="img-fluid" style="max-height:350px;">
+                                    <div class="mt-3"><a href="#" class="small text-decoration-none text-primary">📄 Product Brochure</a></div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <h4 id="rpTitle6" class="fw-bold mb-3"></h4>
+                                    <table class="table table-sm"><tbody id="rpSpecs6"></tbody></table>
+                                    <p id="rpDesc6" class="small text-muted"></p>
+                                    <div class="border-top pt-3 mt-3">
+                                        <h6 class="fw-bold mb-2">Send Enquiry</h6>
+                                        <div class="row g-2">
+                                            <div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name"></div>
+                                            <div class="col-md-6"><input type="tel" class="form-control" placeholder="Mobile Number"></div>
+                                            <div class="col-12"><textarea class="form-control" rows="2" placeholder="Message"></textarea></div>
+                                            <div class="col-12 text-end"><button class="btn btn-success px-4">Send Enquiry</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 7 — Band Knife Cutter -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="cutting" data-aos="fade-up" data-aos-delay="350">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Cutting</span>
+                        <img src="https://www.richpeace.cn/uploadfile/202302/3dfddcbc98164b9.png"
+                             alt="Band Knife Cutter"
+                             onerror="this.src='https://images.unsplash.com/photo-1581091870622-1c9e4f9acf6d?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>RPBK – Band Knife Cutting Machine</h3>
+                        <p>Precision band knife cutter for curved and straight cuts on multi-ply fabrics. Ideal for leather, denim, and thick materials.</p>
+                        <button class="btn btn-smx-blue open-product"
+                            data-bs-toggle="modal"
+                            data-bs-target="#rpModal7"
+                            data-title="Richpeace RPBK Band Knife Cutting Machine"
+                            data-img="https://www.richpeace.cn/uploadfile/202302/3dfddcbc98164b9.png"
+                            data-desc="Heavy-duty band knife cutter with adjustable table height, safety guard, and precision blade guide for accurate curved cutting."
+                            data-brand="Richpeace"
+                            data-stitch="Band Knife Cutting"
+                            data-length="—"
+                            data-speed="Variable speed"
+                            data-model="RPBK Series"
+                            data-motor="Induction Motor"
+                            data-stock="In Stock">
+                            Enquire Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 7 -->
+            <div class="modal fade" id="rpModal7" tabindex="-1">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                    <div class="modal-content rounded-4 overflow-hidden">
+                        <div class="modal-body p-4">
+                            <div class="row g-4">
+                                <div class="col-lg-6 text-center border-end">
+                                    <img id="rpImg7" src="https://www.richpeace.cn/uploadfile/202302/3dfddcbc98164b9.png" class="img-fluid" style="max-height:350px;">
+                                    <div class="mt-3"><a href="#" class="small text-decoration-none text-primary">📄 Product Brochure</a></div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <h4 id="rpTitle7" class="fw-bold mb-3"></h4>
+                                    <table class="table table-sm"><tbody id="rpSpecs7"></tbody></table>
+                                    <p id="rpDesc7" class="small text-muted"></p>
+                                    <div class="border-top pt-3 mt-3">
+                                        <h6 class="fw-bold mb-2">Send Enquiry</h6>
+                                        <div class="row g-2">
+                                            <div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name"></div>
+                                            <div class="col-md-6"><input type="tel" class="form-control" placeholder="Mobile Number"></div>
+                                            <div class="col-12"><textarea class="form-control" rows="2" placeholder="Message"></textarea></div>
+                                            <div class="col-12 text-end"><button class="btn btn-success px-4">Send Enquiry</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 8 — Sequin Embroidery -->
+            <div class="col-lg-3 col-md-4 col-sm-6 product-item" data-category="embroidery" data-aos="fade-up" data-aos-delay="400">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag" style="background:#e07b00;">Special</span>
+                        <img src="https://www.richpeace.com/uploadfile/202211/dbe53d8bed84db6.png"
+                             alt="Sequin Embroidery"
+                             onerror="this.src='https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=400&h=300&q=80'">
+                    </div>
+                    <div class="product-body">
+                        <h3>RPET – Sequin Embroidery Machine</h3>
+                        <p>Specialised multi-head sequin embroidery for fashion, bridal, and ethnic wear production with dual sequin device.</p>
+                        <button class="btn btn-smx-blue open-product"
+                            data-bs-toggle="modal"
+                            data-bs-target="#rpModal8"
+                            data-title="Richpeace RPET Sequin Embroidery Machine"
+                            data-img="https://www.richpeace.com/uploadfile/202211/dbe53d8bed84db6.png"
+                            data-desc="Multi-head sequin embroidery machine with dual sequin devices, supporting circular and flat sequin attachment for decorative garment work."
+                            data-brand="Richpeace"
+                            data-stitch="Sequin Embroidery"
+                            data-length="Up to 12.1mm"
+                            data-speed="900 RPM"
+                            data-model="RPET Sequin Series"
+                            data-motor="Servo Motor"
+                            data-stock="In Stock">
+                            Enquire Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 8 -->
+            <div class="modal fade" id="rpModal8" tabindex="-1">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                    <div class="modal-content rounded-4 overflow-hidden">
+                        <div class="modal-body p-4">
+                            <div class="row g-4">
+                                <div class="col-lg-6 text-center border-end">
+                                    <img id="rpImg8" src="https://www.richpeace.com/uploadfile/202211/dbe53d8bed84db6.png" class="img-fluid" style="max-height:350px;">
+                                    <div class="mt-3"><a href="#" class="small text-decoration-none text-primary">📄 Product Brochure</a></div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <h4 id="rpTitle8" class="fw-bold mb-3"></h4>
+                                    <table class="table table-sm"><tbody id="rpSpecs8"></tbody></table>
+                                    <p id="rpDesc8" class="small text-muted"></p>
+                                    <div class="border-top pt-3 mt-3">
+                                        <h6 class="fw-bold mb-2">Send Enquiry</h6>
+                                        <div class="row g-2">
+                                            <div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name"></div>
+                                            <div class="col-md-6"><input type="tel" class="form-control" placeholder="Mobile Number"></div>
+                                            <div class="col-12"><textarea class="form-control" rows="2" placeholder="Message"></textarea></div>
+                                            <div class="col-12 text-end"><button class="btn btn-success px-4">Send Enquiry</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /row -->
+    </div>
+</section>
+
+<!-- =============================================
+     WHY RICHPEACE — dark banner
+============================================= -->
+<section class="why-banner">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-label" style="color:var(--smx-cyan);">The Richpeace Difference</span>
+            <h2 class="fw-bold" style="font-size:2rem;">Built for Industrial Performance</h2>
+        </div>
+        <div class="row g-0 text-center">
+            <div class="col-md-3 why-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="why-icon mx-auto"><i class="fa-solid fa-microchip"></i></div>
+                <h6>Smart Automation</h6>
+                <p>AI-assisted cutting and embroidery systems that reduce human error and increase throughput across every shift.</p>
+            </div>
+            <div class="col-md-3 why-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="why-icon mx-auto"><i class="fa-solid fa-scissors"></i></div>
+                <h6>Precision Cutting</h6>
+                <p>Vacuum-hold automatic cutters achieve ±0.1mm accuracy across 100-ply stacks, eliminating manual cutting waste.</p>
+            </div>
+            <div class="col-md-3 why-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="why-icon mx-auto"><i class="fa-solid fa-layer-group"></i></div>
+                <h6>Full Workflow</h6>
+                <p>From CAD pattern-making to spreading, cutting, and embroidery — Richpeace covers the complete pre-sewing process.</p>
+            </div>
+            <div class="col-md-3 why-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="why-icon mx-auto"><i class="fa-solid fa-earth-asia"></i></div>
+                <h6>Global Trust</h6>
+                <p>Over 30 years of R&amp;D with installations in 100+ countries — proven reliability in the most demanding environments.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =============================================
+     FEATURES STRIP — green
+============================================= 
+<section class="features-strip">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-4 fstrip-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="fstrip-icon"><i class="fa-solid fa-globe"></i></div>
+                <h6 class="fw-bold mb-1">Global Importers</h6>
+                <p class="small opacity-75 mb-0">Sourcing best-in-class machines from Japan, Taiwan &amp; Europe</p>
+            </div>
+            <div class="col-md-4 fstrip-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="fstrip-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h6 class="fw-bold mb-1">Expert Service</h6>
+                <p class="small opacity-75 mb-0">Certified technicians, AMC contracts &amp; genuine spare parts</p>
+            </div>
+            <div class="col-md-4 fstrip-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="fstrip-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h6 class="fw-bold mb-1">Results Driven</h6>
+                <p class="small opacity-75 mb-0">98% customer satisfaction across India since 1970</p>
+            </div>
+        </div>
+    </div>
+</section>-->
+
+<!-- =============================================
+     FOOTER — exact from index.html
+============================================= -->
+<footer class="main-footer">
+    <div class="container footer-content">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <img src="smx1.png" alt="SMX India Logo" style="width:150px;">
+                <p class="opacity-75 mt-3">
+                    Leading the Indian market with premium industrial sewing and embroidery technology since 1970 to 1994.
+                </p>
+                <div class="d-flex gap-3 mt-4">
+                    <a href="https://www.facebook.com/Smxindia/" class="btn btn-outline-light btn-sm rounded-circle">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/smxindia" class="btn btn-outline-light btn-sm rounded-circle">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://api.whatsapp.com/send?phone=917506625436" class="btn btn-outline-light btn-sm rounded-circle">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="smxindia15@gmail.com" class="btn btn-outline-light btn-sm rounded-circle">
+                       <i class="fa-solid fa-envelope"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@smxindia" class="btn btn-outline-light btn-sm rounded-circle">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/company/sewing-machine-exchange-india/" class="btn btn-outline-light btn-sm rounded-circle">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-2 footer-links">
+                <h6 class="footer-heading">Company</h6>
+                <a href="aboutus.html">About Us</a>
+                <a href="#">Our Brands</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="col-lg-6 footer-contact-info">
+                <h6 class="footer-heading">Support</h6>
+                <p class="mb-2"><i class="fa-solid fa-envelope me-2"></i>smxindia15@gmail.com</p>
+                <p class="mb-2"><i class="fa-solid fa-phone me-2"></i> 7506625436 / 9324613436</p>
+                <p class="mb-2"><i class="fa-solid fa-location-dot me-2"></i>
+                    The Tarun Plastic Estate, Andheri East,<br> Mumbai, Maharashtra 400069
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .main-footer img { max-width: 100px; height: auto; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true, easing: 'ease-out-cubic' });
+
+    // Filter functionality
+    function filterCards(category, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const items = document.querySelectorAll('.product-item');
+        let count = 0;
+        items.forEach(item => {
+            const match = category === 'all' || item.dataset.category === category;
+            item.style.display = match ? '' : 'none';
+            if (match) count++;
+        });
+        document.getElementById('results-count').textContent = `Showing ${count} product${count !== 1 ? 's' : ''}`;
+    }
+
+    // Unified modal handler — populates any modal dynamically
+    document.querySelectorAll('.open-product').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const target = this.dataset.bsTarget; // e.g. "#rpModal1"
+            const idx = target.replace('#rpModal', '');
+
+            const imgEl    = document.getElementById('rpImg'   + idx);
+            const titleEl  = document.getElementById('rpTitle' + idx);
+            const descEl   = document.getElementById('rpDesc'  + idx);
+            const specsEl  = document.getElementById('rpSpecs' + idx);
+
+            if (imgEl)   imgEl.src         = this.dataset.img;
+            if (titleEl) titleEl.innerText  = this.dataset.title;
+            if (descEl)  descEl.innerText   = this.dataset.desc;
+            if (specsEl) specsEl.innerHTML  = `
+                <tr><td>Brand</td><td>${this.dataset.brand}</td></tr>
+                <tr><td>Machine Type</td><td>${this.dataset.stitch}</td></tr>
+                <tr><td>Max Stitch Length</td><td>${this.dataset.length}</td></tr>
+                <tr><td>Max Speed</td><td>${this.dataset.speed}</td></tr>
+                <tr><td>Model Number</td><td>${this.dataset.model}</td></tr>
+                <tr><td>Motor</td><td>${this.dataset.motor}</td></tr>
+                <tr><td>Availability</td><td>${this.dataset.stock}</td></tr>
+            `;
+        });
+    });
+</script>
+</body>
+</html>
